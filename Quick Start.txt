@@ -1,0 +1,30 @@
+MacSaver 1.0 • Nocturne for macOS
+
+Open MacSaver.app on an Apple silicon Mac running macOS 13 or newer.
+Move the app to Applications if you want to keep it.
+
+PLAY NOW
+Click a thumbnail, then press Return to fill all displays.
+Move the pointer, click or press any key to go back.
+Left and Right browse scenes. Space pauses the gallery preview.
+Choose Selected only to stay on one scene. Save settings with Command-S.
+
+AUTOMATIC PLAYBACK
+Choose Set up screen saver in the app, or open MacSaver.saver directly.
+Confirm the installation for your user account. In System Settings,
+choose Screen Saver, scroll to Other and select MacSaver. Use Options
+to confirm playback settings. The app can be closed after setup.
+
+The default rotation changes scenes every minute. After 10 minutes
+the display fades to black and rendering stops. Screen lock, idle time
+and display sleep are separate macOS settings. Full screen in the app
+is a preview and does not lock the Mac.
+
+REMOVAL
+Select a different screen saver, quit the gallery and move MacSaver.saver
+from ~/Library/Screen Savers to the Trash. Remove MacSaver.app if desired.
+
+The downloadable build is ad hoc signed and has no Apple notarization.
+If macOS blocks it, the repository includes local build instructions.
+
+https://github.com/kireal/macsaver

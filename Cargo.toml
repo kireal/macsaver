@@ -1,0 +1,16 @@
+[package]
+name = "macsaver"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+description = "Nocturne's low-light scenes and playback engine for macOS"
+publish = false
+
+[lib]
+crate-type = ["staticlib", "rlib"]
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+panic = "abort"
