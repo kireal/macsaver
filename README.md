@@ -6,11 +6,40 @@ Ten live, generative screensavers for **Apple silicon Macs running macOS 13 or l
 
 **[Download MacSaver for Apple silicon](https://github.com/kireal/macsaver/releases/latest/download/MacSaver-apple-silicon.zip)** · [Watch all ten scenes in 40 seconds](https://github.com/kireal/macsaver/releases/latest/download/MacSaver-preview.mp4) · [Releases and checksums](https://github.com/kireal/macsaver/releases/latest)
 
+## Install with Homebrew
+
+```sh
+brew install --cask kireal/tap/macsaver
+open -a MacSaver
+```
+
+The [Homebrew cask](https://github.com/kireal/homebrew-tap/blob/main/Casks/macsaver.rb) verifies the ZIP and installs both the gallery in `/Applications` and the screen saver in `~/Library/Screen Savers` by default. For automatic playback, select **MacSaver** under **Other** in System Settings → Screen Saver.
+
+<details>
+<summary>Switch from a manual install, upgrade or uninstall</summary>
+
+If you already have identical copies from this release, quit MacSaver and let Homebrew adopt them. For an app in `~/Applications`, run the following command. Omit `--appdir="$HOME/Applications"` if the app is in `/Applications`.
+
+```sh
+brew install --cask --adopt --appdir="$HOME/Applications" kireal/tap/macsaver
+```
+
+If your copies differ, move them aside first. To update both bundles, quit the gallery and run these commands.
+
+```sh
+brew update
+brew upgrade --cask kireal/tap/macsaver
+```
+
+To remove both bundles, choose another screen saver, quit the app and run `brew uninstall --cask kireal/tap/macsaver`. Your playback preferences remain in place.
+
+</details>
+
 ![Four live scenes from the Metal renderer showing Medusa, Silk, Umbra and Trefoil](docs/preview.gif)
 
 ## Play now
 
-1. Extract the ZIP and open **MacSaver.app**. You can move it to Applications.
+1. Open **MacSaver.app**. If you downloaded the ZIP, extract it first and move the app to Applications.
 2. Pick a thumbnail and press **Return** to play on all connected displays. Move the pointer, click or press a key to return.
 3. Choose **Selected only** to stay with one scene, or **Shuffle all** for a complete rotation without adjacent repeats. Click **Save settings** to keep changes.
 
@@ -20,9 +49,11 @@ Use **←** and **→** to browse, **Space** to pause the gallery, **⌘F** for 
 
 ## Use as the macOS screen saver
 
-Choose **Set up screen saver…** in the gallery, or open **MacSaver.saver** from the ZIP. Confirm installation for your account and select **MacSaver** under **Other** in System Settings → Screen Saver. Check **Options** there to confirm the preferences used by the system host. You can quit the gallery.
+Homebrew installs the screen saver automatically. If you downloaded the ZIP instead, choose **Set up screen saver…** in the gallery or open **MacSaver.saver** from the ZIP and confirm installation for your account.
 
-The standalone preview does not lock the Mac. Screen saver start time, sleep and password requirements remain under macOS control. To uninstall, choose a different saver, quit the app and remove `~/Library/Screen Savers/MacSaver.saver` and the app.
+Select **MacSaver** under **Other** in System Settings → Screen Saver. Check **Options** there to confirm the preferences used by the system host. You can quit the gallery.
+
+The standalone preview does not lock the Mac. Screen saver start time, sleep and password requirements remain under macOS control. To remove a manual installation, choose a different saver, quit the app and remove `~/Library/Screen Savers/MacSaver.saver` and the app.
 
 The release is **ad hoc signed** and has no Apple notarization. If macOS blocks the download, you can [build it locally](#build-from-source). Check the ZIP against the SHA-256 value in the release before opening.
 
