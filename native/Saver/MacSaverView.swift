@@ -4,11 +4,19 @@ import SwiftUI
 /// The system supplies a view per display, handles dismissal and owns the lock screen.
 @objc(MacSaverView)
 final class MacSaverView: ScreenSaverView {
+    // legacyScreenSaver can retain the view without calling stopAnimation().
+    private static let dismissalSignals = [
+        Notification.Name("com.apple.screensaver.willstop"),
+        Notification.Name("com.apple.screensaver.didstop"),
+        Notification.Name("com.apple.screenIsUnlocked"),
+    ]
+
     private var surface: Surface?
     private var settings = nc_defaults()
     private var seed: UInt32 = 0
     private var started: CFTimeInterval = 0
     private var sleeping = false
+    private var wasOrderedIn = false
     private var sheet: NSWindow?
 
     override init?(frame: NSRect, isPreview: Bool) {
@@ -39,21 +47,51 @@ final class MacSaverView: ScreenSaverView {
         view.autoresizingMask = [.width, .height]
         addSubview(view)
         surface = view
+        wasOrderedIn = false
+        if !isPreview {
+            for name in Self.dismissalSignals {
+                DistributedNotificationCenter.default().addObserver(
+                    self, selector: #selector(dismissed(_:)), name: name, object: nil,
+                    suspensionBehavior: .deliverImmediately)
+            }
+        }
         super.startAnimation()
         animateOneFrame()
     }
 
     override func stopAnimation() {
         super.stopAnimation()
-        surface?.removeFromSuperview()
-        surface = nil
+        guard let surface else { return }
+        if !isPreview {
+            for name in Self.dismissalSignals {
+                DistributedNotificationCenter.default().removeObserver(self, name: name, object: nil)
+            }
+        }
+        surface.removeFromSuperview()
+        self.surface = nil
+    }
+
+    @objc private func dismissed(_ notification: Notification) { stopAnimation() }
+
+    override func viewDidMoveToWindow() {
+        super.viewDidMoveToWindow()
+        if window == nil && isAnimating { stopAnimation() }
     }
 
     @objc private func sleepDisplay() { sleeping = true }
     @objc private func wakeDisplay() { sleeping = false }
 
     override func animateOneFrame() {
-        guard !sleeping, let surface, window != nil else { return }
+        guard let surface, let window else { return }
+        // A remote host can start offscreen. Only a transition out of an
+        // ordered window indicates dismissal. A preview can reappear in place.
+        if window.isVisible {
+            wasOrderedIn = true
+        } else if wasOrderedIn {
+            if !isPreview { stopAnimation() }
+            return
+        }
+        guard !sleeping, !isHiddenOrHasHiddenAncestor else { return }
         let elapsed = CACurrentMediaTime() - started
         let shot = Shot(settings: settings, time: elapsed + (isPreview ? 1.2 : 0), seed: seed,
                         gallery: false, startSelected: isPreview)

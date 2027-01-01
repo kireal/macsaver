@@ -24,11 +24,17 @@ Across 3,000 frames, the highest RGB channel value was 173/255. No pixel was lit
 ## Native hosts
 
 - Launched the gallery, selected Medusa and played it full screen at 4K. Escape returned to the same selection.
-- Loaded the signed bundle into a separate AppKit process. Instantiated its principal class in both playback and preview mode, checked the options sheet and preview interval, resized the live Metal surface from landscape to portrait and exercised stop and restart.
+- Loaded the signed bundle in a separate AppKit process. Checked playback, preview, options, resizing and restart. Hiding the playback window without a stop callback must release the timer and Metal surface. The preview can return when shown again. Detaching either view must stop it.
 - Saved and reloaded preferences under an isolated test module. Checked malformed preference recovery, portrait and landscape pixel output, shuffle cycles, timing and scene geometry.
 - Extracted the distribution ZIP, compared its contents with the build, and checked the architectures and signatures of the app and both copies of the saver.
 
-These tests used one physical display. The ultrawide and portrait tests used Metal textures. The bundle host test does not exercise the macOS lock screen, a physical monitor disconnect or the system idle timer.
+These tests used one physical display. The ultrawide and portrait tests used Metal textures. The default bundle host test does not exercise the macOS lock screen, a physical monitor disconnect or the system idle timer.
+
+### Check dismissal on a running Mac
+
+After the smoke test, run `target/check-saver "$PWD/dist/MacSaver.saver" --watch-dismissal`. Start and dismiss your usual system screen saver within 90 seconds. The test host listens for the real dismissal without installing MacSaver or changing settings. It holds two windowless views so only the session signals can stop playback. The System Settings preview should keep its timer.
+
+For an installed copy, repeat several start and dismiss cycles. Check GPU activity for `legacyScreenSaver` in Activity Monitor after each return to the desktop. The host can remain open with no work to do. Close any screen saver previews before measuring.
 
 ## Reproduce
 
